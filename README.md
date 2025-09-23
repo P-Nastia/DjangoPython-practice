@@ -29,3 +29,21 @@ py manage.py startapp users
 
 deactivate
 ```
+
+## Clone Project
+```
+.venv\Script\activate.bat
+pip freeze
+pip freeze > requirements.txt
+
+git clone https://github.com/P-Nastia/DjangoPython-practice.git
+cd DjangoPython-practice
+py -m venv .venv
+.venv\Scripts\activate.bat
+
+python.exe -m pip install --upgrade pip
+#py -m pip install Django
+pip install -r requirements.txt
+cd djangomvt
+py manage.py runserver 4892
+```
