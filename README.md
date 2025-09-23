@@ -47,3 +47,18 @@ pip install -r requirements.txt
 cd djangomvt
 py manage.py runserver 4892
 ```
+
+## Create model and make migration
+```
+pip install Pillow (for photos)
+py manage.py makemigrations categories
+py manage.py migrate
+```
+
+## Add superuser
+```
+py manage.py createsuperuser
+admin
+123456
+
+```
