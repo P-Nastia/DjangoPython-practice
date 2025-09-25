@@ -4,6 +4,7 @@ import uuid
 from io import BytesIO
 from django.core.files.base import ContentFile
 from PIL import Image
+from django.utils.text import slugify
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
@@ -31,6 +32,15 @@ class Category(models.Model):
             buffer.seek(0)
 
             self.image.save(filename, ContentFile(buffer.read()), save=False)
+
+        if not self.slug:
+            base_slug = slugify(self.name, allow_unicode=True)
+            slug = base_slug
+            counter = 1
+            while Category.objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
 
         super().save(*args, **kwargs)
 
