@@ -62,3 +62,10 @@ admin
 123456
 
 ```
+
+## Add products and their photos
+```
+py manage.py startapp products
+py manage.py makemigrations products
+py manage.py migrate
+```
