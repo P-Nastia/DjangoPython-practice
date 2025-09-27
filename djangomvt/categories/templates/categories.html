@@ -8,11 +8,13 @@
     <table class="table">
   <thead>
     <tr>
-      <th scope="col">#</th>
-      <th scope="col">Назва</th>
-      <th scope="col">Слаг</th>
-      <th scope="col">Фото</th>
-      <th scope="col"></th>
+      <th class="text-center" scope="col">#</th>
+      <th class="text-center" scope="col">Назва</th>
+      <th class="text-center" scope="col">Слаг</th>
+      <th class="text-center" scope="col">Створено</th>
+      <th class="text-center" scope="col">Оновлено</th>
+      <th class="text-center" scope="col">Фото</th>
+      <th class="text-center" scope="col"></th>
     </tr>
   </thead>
   <tbody>
@@ -21,6 +23,8 @@
       <th scope="row">{{category.id}}</th>
       <td>{{category.name}}</td>
       <td>{{category.slug}}</td>
+      <td class="text-muted text-center">{{ category.created_at|date:"d.m.Y H:i" }}</td>
+      <td class="text-muted text-center">{{ category.updated_at|date:"d.m.Y H:i" }}</td>
       <td><img src="{{ category.image.url }}" alt="{{ category.name }}" width="100"></td>
       <td>
         <a href="{% url 'categories:edit_category' category.id %}" class="btn btn-warning me-1">Edit</a>
