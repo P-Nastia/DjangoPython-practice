@@ -35,7 +35,7 @@ class Category(models.Model):
 
             self.image.save(filename, ContentFile(buffer.read()), save=False)
 
-        if not self.slug:
+        
             base_slug = slugify(unidecode(self.name))            
             slug = base_slug
             counter = 1
