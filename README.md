@@ -35,6 +35,8 @@ deactivate
 .venv\Script\activate.bat
 pip freeze
 pip freeze > requirements.txt
+pip install -r requirements.txt
+
 
 git clone https://github.com/P-Nastia/DjangoPython-practice.git
 cd DjangoPython-practice

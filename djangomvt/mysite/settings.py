@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'categories',
     'users',
     'products',
+    'widget_tweaks',
 ]
 
 MIDDLEWARE = [
